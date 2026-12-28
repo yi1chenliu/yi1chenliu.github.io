@@ -1,0 +1,126 @@
+/* ============================================================
+   Yichen Liu: site stylesheet
+   Inspired by Kami (github.com/tw93/kami): warm parchment paper,
+   one ink-blue accent, a single serif family, thin rules,
+   no gradients and no shadows.
+   ============================================================ */
+
+/* A web font as a fallback for computers that do not have Charter */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap');
+
+/* --- Colour and type tokens: change them here, the whole site follows --- */
+:root {
+  --paper: #f5f4ed;        /* page background: warm parchment */
+  --card: #faf9f4;         /* slightly lighter paper behind charts */
+  --ink: #1b365d;          /* the one accent: ink blue */
+  --text: #35322b;         /* body text: warm near-black */
+  --muted: #6e695c;        /* secondary text: warm grey */
+  --rule: #dcd8ca;         /* thin lines */
+  --serif: Charter, "Bitstream Charter", "Source Serif 4", Georgia, serif;
+}
+
+/* --- Page --- */
+html { background: var(--paper); }
+
+body {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--paper);
+  max-width: 760px;              /* comfortable reading width */
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+/* --- Navigation bar --- */
+nav {
+  display: flex;
+  gap: 28px;
+  padding-bottom: 14px;
+  margin-bottom: 64px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 16px;
+}
+
+nav a { color: var(--muted); }
+nav a:hover { color: var(--ink); }
+nav a.current { color: var(--ink); font-weight: 600; }  /* the page you are on */
+
+/* --- Headings --- */
+h1, h2, h3 {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 46px;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+
+/* One heading per coding challenge, e.g. "CC1. Hosting" */
+h2 {
+  font-size: 30px;
+  margin: 72px 0 6px;
+  padding-top: 20px;
+  border-top: 2px solid var(--ink);
+}
+
+/* One heading per chart */
+h3 {
+  font-size: 21px;
+  margin: 40px 0 6px;
+}
+
+/* --- Text --- */
+p { margin: 0 0 16px; }
+
+.lede {                 /* the short line under a big heading */
+  font-size: 21px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.meta {                 /* small notes, sources, task descriptions */
+  font-size: 15px;
+  color: var(--muted);
+}
+
+a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }
+a:hover { border-bottom-color: var(--ink); }
+nav a { border-bottom: none; }
+
+/* --- Contents list on the portfolio page --- */
+.contents {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--rule);
+}
+
+.contents li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.contents .meta { display: block; }   /* description on its own line */
+
+/* --- Charts --- */
+figure {
+  margin: 16px 0 8px;
+  padding: 20px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  overflow-x: auto;      /* wide charts scroll inside the box on phones */
+}
+
+/* --- Phones --- */
+@media (max-width: 600px) {
+  body { font-size: 17px; padding: 24px 18px 64px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 25px; margin-top: 56px; }
+  nav { gap: 20px; margin-bottom: 40px; }
+  figure { padding: 12px; }
+}

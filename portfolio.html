@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Yichen Liu: Data Science portfolio (CC1 to CC10) -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portfolio | Yichen Liu</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <!-- The three Vega packages we use to draw charts -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+</head>
+
+<body>
+    <!-- Navigation bar: the same on every page; "current" marks this page -->
+    <nav>
+        <a href="index.html">About</a>
+        <a href="portfolio.html" class="current">Portfolio</a>
+        <a href="project.html">Project</a>
+    </nav>
+
+    <h1>Data Science Portfolio</h1>
+    <p class="lede">Ten coding challenges in automated data visualisation for policymaking.</p>
+    <p class="meta">Yichen Liu, Autumn9 2026</p>
+
+    <!-- Contents: add one line per challenge as you finish it -->
+    <ul class="contents">
+        <li><a href="#cc1">CC1. Hosting</a></li>
+    </ul>
+
+
+    <!-- ============================ CC1 ============================ -->
+    <h2 id="cc1">CC1. Hosting</h2>
+    <p class="meta">Three charts found in the course chart library, embedded with vegaEmbed. The chart files are stored in the cc1 folder.</p>
+
+    <section>
+        <h3>Unemployment in the UK</h3>
+        <p>
+            The UK's seasonally adjusted unemployment level over time, showing how the
+            labour market has moved through each downturn and recovery.
+        </p>
+        <figure id="cc1_chart1"></figure>
+    </section>
+
+    <section>
+        <h3>Carbon emissions from food production</h3>
+        <p>
+            Greenhouse gas emissions from different food products, broken down by
+            stage of production.
+        </p>
+        <figure id="cc1_chart2"></figure>
+    </section>
+
+    <section>
+        <h3>Gun deaths and income in US states</h3>
+        <p>
+            Median household income against firearm death rates across US states,
+            with colours showing regions.
+        </p>
+        <figure id="cc1_chart3"></figure>
+    </section>
+
+
+    <!-- ============================ CC2 ============================ -->
+    <!-- Next: add <h2 id="cc2">CC2. Building</h2>, a line in the contents list,
+         and save the chart files in a cc2 folder -->
+
+
+    <!-- One script for all charts. Each chart needs a "what" (the file) and a vegaEmbed line (the "where") -->
+    <script>
+        // Draw charts on a transparent background so they sit on the paper colour
+        const options = { config: { background: "transparent" } };
+
+        // ---- CC1 ----
+        vegaEmbed('#cc1_chart1', "cc1/uk_unemployment.json", options);
+        vegaEmbed('#cc1_chart2', "cc1/food_emissions.json", options);
+        vegaEmbed('#cc1_chart3', "cc1/us_gun_deaths_income.json", options);
+    </script>
+</body>
+
+</html>
