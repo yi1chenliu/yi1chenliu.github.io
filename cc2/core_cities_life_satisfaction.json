@@ -1,0 +1,81 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Life satisfaction in the UK's core cities",
+    "subtitle": "Mean score (0 to 10), 2022-23, with 95% confidence intervals",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 600,
+  "height": 360,
+  "view": {"strokeOpacity": 0},
+
+  "data": {
+    "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/main/cc2/core_cities_life_satisfaction.csv",
+    "format": {
+      "type": "csv",
+      "parse": {"life_satisfaction": "number", "lower": "number", "upper": "number"}
+    }
+  },
+
+  "layer": [
+    {
+      "description": "Dashed reference line at the UK average",
+      "transform": [{"filter": "datum.city === 'United Kingdom'"}],
+      "mark": {"type": "rule", "color": "#c0623b", "strokeDash": [4, 4], "strokeWidth": 1},
+      "encoding": {
+        "x": {"field": "life_satisfaction", "type": "quantitative"}
+      }
+    },
+    {
+      "description": "Confidence interval: a line from lower to upper",
+      "mark": {"type": "rule", "strokeWidth": 2},
+      "encoding": {
+        "y": {
+          "field": "city",
+          "type": "nominal",
+          "sort": {"field": "life_satisfaction", "order": "descending"},
+          "axis": {"title": null, "labelFontSize": 12, "ticks": false, "domain": false}
+        },
+        "x": {
+          "field": "lower",
+          "type": "quantitative",
+          "scale": {"domain": [6.5, 8], "zero": false},
+          "axis": {"title": null, "grid": true, "gridColor": "#e6e3d8", "tickCount": 6, "domain": false}
+        },
+        "x2": {"field": "upper"},
+        "color": {
+          "condition": {"test": "datum.city === 'United Kingdom'", "value": "#c0623b"},
+          "value": "#1b365d"
+        },
+        "opacity": {"value": 0.45}
+      }
+    },
+    {
+      "description": "Point estimate: the mean score",
+      "mark": {"type": "point", "filled": true, "size": 80},
+      "encoding": {
+        "y": {
+          "field": "city",
+          "type": "nominal",
+          "sort": {"field": "life_satisfaction", "order": "descending"}
+        },
+        "x": {"field": "life_satisfaction", "type": "quantitative"},
+        "color": {
+          "condition": {"test": "datum.city === 'United Kingdom'", "value": "#c0623b"},
+          "value": "#1b365d"
+        },
+        "opacity": {"value": 1},
+        "tooltip": [
+          {"field": "city", "type": "nominal", "title": "Area"},
+          {"field": "life_satisfaction", "type": "quantitative", "title": "Mean score", "format": ".2f"},
+          {"field": "lower", "type": "quantitative", "title": "Lower limit", "format": ".2f"},
+          {"field": "upper", "type": "quantitative", "title": "Upper limit", "format": ".2f"}
+        ]
+      }
+    }
+  ]
+}

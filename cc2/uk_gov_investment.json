@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "UK central government investment",
+    "anchor": "start",
+    "subtitle": "Quarterly, % of GDP, 1987 Q1 to 2023 Q4",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "height": 250,
+  "width": 500,
+  "view": {
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://api.economicsobservatory.com/gbr/ginv?vega",
+    "format": {
+      "type": "json"
+    }
+  },
+  "mark": {
+    "type": "line",
+    "color": "#1b365d",
+    "strokeWidth": 2
+  },
+  "encoding": {
+    "x": {
+      "field": "date",
+      "type": "temporal",
+      "axis": {
+        "title": null,
+        "grid": false
+      }
+    },
+    "y": {
+      "field": "value",
+      "type": "quantitative",
+      "axis": {
+        "title": null,
+        "grid": false,
+        "format": "%"
+      }
+    }
+  }
+}

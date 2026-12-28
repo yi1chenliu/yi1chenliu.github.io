@@ -107,8 +107,39 @@ nav a { border-bottom: none; }
 
 .contents .meta { display: block; }   /* description on its own line */
 
+/* Smooth scrolling when clicking a CC link */
+html { scroll-behavior: smooth; }
+
+/* Horizontal CC bar that stays at the top while the page scrolls */
+.contents.row {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--paper);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 28px;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 12px 0;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.contents.row li {
+  padding: 0;
+  border-bottom: none;
+  flex-shrink: 0;
+}
+
+/* When you jump to a CC, leave room for the bar so the heading is not hidden */
+h2 { scroll-margin-top: 64px; }
+
 /* --- Charts --- */
 figure {
+  display: inline-block; /* the box shrinks to the size of the chart */
+  max-width: 100%;       /* but never wider than the page */
   margin: 16px 0 8px;
   padding: 20px;
   background: var(--card);

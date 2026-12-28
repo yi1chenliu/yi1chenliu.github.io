@@ -24,17 +24,18 @@
 
     <h1>Data Science Portfolio</h1>
     <p class="lede">Ten coding challenges in automated data visualisation for policymaking.</p>
-    <p class="meta">Yichen Liu, Autumn9 2026</p>
+
 
     <!-- Contents: add one line per challenge as you finish it -->
-    <ul class="contents">
+    <ul class="contents row">
         <li><a href="#cc1">CC1. Hosting</a></li>
+        <li><a href="#cc2">CC2. Building</a></li>
     </ul>
 
 
     <!-- ============================ CC1 ============================ -->
     <h2 id="cc1">CC1. Hosting</h2>
-    <p class="meta">Three charts found in the course chart library, embedded with vegaEmbed. The chart files are stored in the cc1 folder.</p>
+    <p class="meta">This challenge sets up the site on GitHub Pages and embeds two charts from the course chart library with vegaEmbed. The chart files are saved in the cc1 folder.</p>
 
     <section>
         <h3>Unemployment in the UK</h3>
@@ -43,6 +44,7 @@
             labour market has moved through each downturn and recovery.
         </p>
         <figure id="cc1_chart1"></figure>
+        <p class="meta">Source: Economics Observatory API. Chart: <a href="https://rdeconomist.github.io/library">Richard Davies, chart library</a>.</p>
     </section>
 
     <section>
@@ -52,21 +54,46 @@
             stage of production.
         </p>
         <figure id="cc1_chart2"></figure>
+         <p class="meta">Source: Our World in Data. Chart: <a href="https://rdeconomist.github.io/library">Richard Davies, chart library</a>.</p>
     </section>
-
-    <section>
-        <h3>Gun deaths and income in US states</h3>
-        <p>
-            Median household income against firearm death rates across US states,
-            with colours showing regions.
-        </p>
-        <figure id="cc1_chart3"></figure>
-    </section>
-
 
     <!-- ============================ CC2 ============================ -->
-    <!-- Next: add <h2 id="cc2">CC2. Building</h2>, a line in the contents list,
-         and save the chart files in a cc2 folder -->
+    <h2 id="cc2">CC2. Building</h2>
+    <p class="meta">Two charts of my own. Chart 1 was built with the Economics Observatory Data Hub and refined in the Vega-Lite editor.</p>
+
+   <section>
+    <h3>UK central government investment</h3>
+    <p>
+        UK central government investment has mostly fluctuated between about 1% and 2.5% of GDP,
+        with a fall in the early 2010s that coincided with fiscal austerity. The ratio rose sharply
+        in 2020, partly because GDP fell during the pandemic, and has stayed above 2% since.
+    </p>
+    <figure id="cc2_chart1"></figure>
+    <p class="meta">
+    Source: ONS via ECO API. Chart: my own, built with the Economics Observatory Data Hub
+    and edited in the Vega-Lite editor. Note: The sharp drop in 2005 reflects a one-off transfer
+    of nuclear reactors with large decommissioning liabilities from BNFL to a central government body,
+    not a real cut in investment
+    (<a href="https://www.ons.gov.uk/economy/grossdomesticproductgdp/articles/ashortguidetogrossfixedcapitalformationandbusinessinvestment/2017-05-25">ONS</a>).
+</p>
+</section>
+<section>
+    <h3>Life satisfaction in the UK's core cities</h3>
+    <p>
+        In 2022–23, average life satisfaction was lower than the UK average in nine of the 11 core cities, 
+        but the gap is clear only in Manchester, Liverpool, Belfast and Birmingham, where the whole confidence interval falls below the national figure. 
+        Manchester has the lowest estimate, at 6.97 out of 10.
+    </p>
+    <figure id="cc2_chart2"></figure>
+   <p class="meta">
+    Source: <a href="https://www.ons.gov.uk/datasets/wellbeing-local-authority/editions/time-series/versions/4">ONS, Personal well-being estimates by local authority</a>
+    (Annual Population Survey). Chart: my own, written in Vega-Lite.
+    Note: Cities are local authority areas; Inner London is a sub-region of about 3.5 million people
+    and is shown for comparison.
+</p>
+</section>
+
+    <!-- CC2 chart 2: add a second <section> here with <figure id="cc2_chart2"> -->
 
 
     <!-- One script for all charts. Each chart needs a "what" (the file) and a vegaEmbed line (the "where") -->
@@ -77,7 +104,10 @@
         // ---- CC1 ----
         vegaEmbed('#cc1_chart1', "cc1/uk_unemployment.json", options);
         vegaEmbed('#cc1_chart2', "cc1/food_emissions.json", options);
-        vegaEmbed('#cc1_chart3', "cc1/us_gun_deaths_income.json", options);
+
+        // ---- CC2 ----
+        vegaEmbed('#cc2_chart1', "cc2/uk_gov_investment.json", options);
+        vegaEmbed('#cc2_chart2', "cc2/core_cities_life_satisfaction.json", options);
     </script>
 </body>
 
