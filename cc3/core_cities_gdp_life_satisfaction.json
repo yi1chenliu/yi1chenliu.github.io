@@ -1,0 +1,224 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Higher output does not mean higher life satisfaction",
+    "subtitle": "UK core cities: GDP per head (2022) and mean life satisfaction, 0 to 10 (2022-23)",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 500,
+  "height": 350,
+  "view": {
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc3/core_cities_gdp_life_satisfaction.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "life_satisfaction": "number",
+        "gdp_per_head": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.city === 'Bristol, City of' ? 'Bristol' : datum.city === 'Glasgow City' ? 'Glasgow' : datum.city === 'Newcastle upon Tyne' ? 'Newcastle' : datum.city === 'United Kingdom' ? 'UK average' : datum.city",
+      "as": "label"
+    }
+  ],
+  "layer": [
+    {
+      "description": "Dashed line: UK average life satisfaction",
+      "transform": [
+        {
+          "filter": "datum.city === 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#c0623b",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "y": {
+          "field": "life_satisfaction",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              6.9,
+              7.6
+            ],
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "description": "Dashed line: UK average GDP per head",
+      "transform": [
+        {
+          "filter": "datum.city === 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#c0623b",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              28000,
+              66000
+            ],
+            "zero": false
+          }
+        }
+      }
+    },
+    {
+      "description": "One point per city; the UK in orange",
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 90,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative",
+          "title": "GDP per head (£)",
+          "scale": {
+            "domain": [
+              28000,
+              66000
+            ],
+            "zero": false
+          },
+          "axis": {
+            "format": ",.0f",
+            "grid": false,
+            "tickCount": 5
+          }
+        },
+        "y": {
+          "field": "life_satisfaction",
+          "type": "quantitative",
+          "title": "Mean life satisfaction",
+          "scale": {
+            "domain": [
+              6.9,
+              7.6
+            ],
+            "zero": false
+          },
+          "axis": {
+            "grid": false,
+            "tickCount": 7
+          }
+        },
+        "color": {
+          "condition": {
+            "test": "datum.city === 'United Kingdom'",
+            "value": "#c0623b"
+          },
+          "value": "#1b365d"
+        },
+        "tooltip": [
+          {
+            "field": "city",
+            "type": "nominal",
+            "title": "Area"
+          },
+          {
+            "field": "gdp_per_head",
+            "type": "quantitative",
+            "title": "GDP per head (£)",
+            "format": ",.0f"
+          },
+          {
+            "field": "life_satisfaction",
+            "type": "quantitative",
+            "title": "Life satisfaction",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "description": "City names to the right of the points",
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 8,
+        "fontSize": 11
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "life_satisfaction",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "value": "#35322b"
+        }
+      },
+      "transform": [
+        {
+          "filter": "datum.city !== 'United Kingdom'"
+        }
+      ]
+    },
+    {
+      "description": "UK label to the left of its point",
+      "transform": [
+        {
+          "filter": "datum.city === 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -8,
+        "dy": -8,
+        "fontSize": 11,
+        "color": "#c0623b"
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "life_satisfaction",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

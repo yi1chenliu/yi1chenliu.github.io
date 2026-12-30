@@ -1,0 +1,161 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Low life satisfaction appears at both ends of the output ranking",
+    "subtitle": "UK core cities: GDP per head, 2022. Dark bars: life satisfaction clearly below the UK average, 2022-23",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 500,
+  "height": 300,
+  "view": {
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc3/core_cities_gdp_life_satisfaction.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "life_satisfaction": "number",
+        "upper": "number",
+        "gdp_per_head": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.city === 'Bristol, City of' ? 'Bristol' : datum.city === 'Glasgow City' ? 'Glasgow' : datum.city === 'Newcastle upon Tyne' ? 'Newcastle' : datum.city",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.upper < 7.45 ? 'Clearly below UK average' : 'Not clearly different'",
+      "as": "group"
+    }
+  ],
+  "layer": [
+    {
+      "description": "One bar per city, sorted by GDP per head",
+      "transform": [
+        {
+          "filter": "datum.city !== 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "height": 18
+      },
+      "encoding": {
+        "y": {
+          "field": "label",
+          "type": "nominal",
+          "sort": "-x",
+          "axis": {
+            "title": null,
+            "ticks": false,
+            "domain": false,
+            "labelFontSize": 12
+          }
+        },
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative",
+          "title": "GDP per head (£)",
+          "axis": {
+            "format": ",.0f",
+            "grid": false,
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Clearly below UK average",
+              "Not clearly different"
+            ],
+            "range": [
+              "#1b365d",
+              "#b9c3cf"
+            ]
+          },
+          "legend": {
+            "title": "Life satisfaction",
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "city",
+            "type": "nominal",
+            "title": "City"
+          },
+          {
+            "field": "gdp_per_head",
+            "type": "quantitative",
+            "title": "GDP per head (£)",
+            "format": ",.0f"
+          },
+          {
+            "field": "life_satisfaction",
+            "type": "quantitative",
+            "title": "Life satisfaction",
+            "format": ".2f"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Dashed line: UK average GDP per head",
+      "transform": [
+        {
+          "filter": "datum.city === 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "rule",
+        "color": "#c0623b",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative"
+        }
+      }
+    },
+    {
+      "description": "Label for the UK line",
+      "transform": [
+        {
+          "filter": "datum.city === 'United Kingdom'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 4,
+        "y": -8,
+        "fontSize": 11,
+        "color": "#c0623b"
+      },
+      "encoding": {
+        "x": {
+          "field": "gdp_per_head",
+          "type": "quantitative"
+        },
+        "text": {
+          "value": "UK average £38,159"
+        }
+      }
+    }
+  ]
+}

@@ -30,6 +30,7 @@
     <ul class="contents row">
         <li><a href="#cc1">CC1. Hosting</a></li>
         <li><a href="#cc2">CC2. Building</a></li>
+        <li><a href="#cc3">CC3. Policy debate</a></li>
     </ul>
 
 
@@ -95,10 +96,36 @@
 </p>
 </section>
 
-    <!-- CC2 chart 2: add a second <section> here with <figure id="cc2_chart2"> -->
+<!-- ============================ CC3 ============================ -->
+<h2 id="cc3">CC3. Policy debate</h2>
+<p class="meta">Two charts that test a policy argument, using ONS data for the UK's core cities.</p>
 
+<p><strong>Policy topic:</strong> City deals across the UK have largely focused on boosting growth. Should urban policy also prioritise residents' well-being, not just economic output?</p>
 
-    <!-- One script for all charts. Each chart needs a "what" (the file) and a vegaEmbed line (the "where") -->
+<section>
+    <h3>Higher output does not mean higher life satisfaction</h3>
+    <figure id="cc3_chart1"></figure>
+</section>
+
+<section>
+    <h3>Low life satisfaction appears at both ends of the output ranking</h3>
+    <figure id="cc3_chart2"></figure>
+</section>
+
+<p><strong>Finding:</strong> GDP per head is a poor guide to life satisfaction: high-output Manchester and Belfast fall clearly below the UK average. Cities should also track well-being.</p>
+
+<p class="meta">
+    Source: ONS,
+    <a href="https://www.ons.gov.uk/explore-local-statistics/indicators/gross-domestic-product-per-head-current-market-price">GDP per head at current market prices</a>
+    (accessed October 2026) and
+    <a href="https://www.ons.gov.uk/datasets/wellbeing-local-authority/editions/time-series/versions/4">Personal well-being estimates by local authority</a>.
+    Charts: my own, written in Vega-Lite.
+    Notes: Local GDP is measured where people work, not where they live, so commuting raises GDP per head
+    in city centres such as Manchester. "Clearly below" means the whole 95% confidence interval for life
+    satisfaction is below the UK average of 7.45. Inner London is excluded as an extreme case: GDP per head
+    was £120,053, yet life satisfaction (7.36) was below the UK average.
+</p>
+
     <script>
         // Draw charts on a transparent background so they sit on the paper colour
         const options = { config: { background: "transparent" } };
@@ -106,10 +133,12 @@
         // ---- CC1 ----
         vegaEmbed('#cc1_chart1', "cc1/uk_unemployment.json", options);
         vegaEmbed('#cc1_chart2', "cc1/food_emissions.json", options);
-
         // ---- CC2 ----
         vegaEmbed('#cc2_chart1', "cc2/uk_gov_investment.json", options);
         vegaEmbed('#cc2_chart2', "cc2/core_cities_life_satisfaction.json", options);
+        // ---- CC3 ----
+        vegaEmbed('#cc3_chart1', "cc3/core_cities_gdp_life_satisfaction.json", options);
+        vegaEmbed('#cc3_chart2', "cc3/core_cities_gdp_ranking.json", options);
     </script>
 </body>
 
