@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!-- Yichen Liu: CC6 devolution dashboard. Six charts embedded with one JavaScript loop. -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Devolution dashboard | Yichen Liu</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/vega@6.4.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6.4.3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@7.3.0"></script>
+
+    <style>
+        /* This page is wider than the others, so three charts fit side by side */
+        body.wide { max-width: 1040px; }
+
+        /* The grid: three columns on a laptop, fewer on smaller screens, one on a phone */
+        #charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        /* Charts in the grid fill their cell instead of shrinking to fit */
+        #charts figure {
+            display: block;
+            width: auto;
+            margin: 0;
+        }
+
+        /* A simple legend shared by all six charts */
+        .legend { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: var(--muted); }
+        .legend span::before { content: ""; display: inline-block; width: 22px; margin-right: 6px; vertical-align: middle; }
+        .key-area::before    { border-top: 3px solid #1b365d; }
+        .key-uk::before      { border-top: 2px dashed #a8a395; }
+        .key-formed::before  { width: 0; height: 14px; border-left: 2px dashed #c0623b; margin-left: 10px; margin-right: 16px; }
+    </style>
+</head>
+
+<body class="wide">
+    <nav>
+        <a href="index.html">About</a>
+        <a href="portfolio.html" class="current">Portfolio</a>
+        <a href="project.html">Project</a>
+    </nav>
+
+    <p class="meta"><a href="portfolio.html#cc6">← Back to the portfolio</a> · CC6. Loops</p>
+    <h1>Employment in six devolved areas</h1>
+    <p class="lede">Employment rate, ages 16 to 64, in six English combined authorities, 2004 to 2023.</p>
+
+    <p class="legend">
+        <span class="key-area">Combined authority (shaded: 95% confidence interval)</span>
+        <span class="key-uk">UK average</span>
+        <span class="key-formed">Year the combined authority was formed</span>
+    </p>
+
+    <!-- Six empty places for charts, with ids c1 to c6 -->
+    <div id="charts">
+        <figure id="c1"></figure>
+        <figure id="c2"></figure>
+        <figure id="c3"></figure>
+        <figure id="c4"></figure>
+        <figure id="c5"></figure>
+        <figure id="c6"></figure>
+    </div>
+
+    <p>[Comment on what the dashboard shows.]</p>
+
+    <p class="meta">
+        Source: ONS, <a href="https://www.ons.gov.uk/explore-local-statistics/">Explore Local Statistics</a>,
+        employment rate (Annual Population Survey), downloaded with a Python loop
+        (<a href="你的Colab链接">Colab notebook</a>). Formation dates: my CC5 scraper.
+        Charts: my own, written in Vega-Lite and embedded with one JavaScript loop.
+        Notes: The charts show timing, not cause. Employment changes after an authority was formed
+        may reflect national trends, which the UK line helps to show. Dates are for each current authority.
+        Some areas had earlier arrangements, such as the North of Tyne Combined Authority in 2018.
+    </p>
+
+    <script>
+        // Draw charts on a transparent background so they sit on the paper colour
+        const options = { config: { background: "transparent" } };
+
+        // 1. WHERE THE DATA FILES ARE: the raw GitHub folder that holds the seven JSON files
+        const baseUrl = "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc6/";
+
+        // The last year in the data files (checked in the Colab notebook)
+        const lastDataYear = 2023;
+
+        // 2. THE LIST TO LOOP OVER: one object per chart
+        const areas = [
+            { code: "E47000001", name: "Greater Manchester",    formed: 2011 },
+            { code: "E47000004", name: "Liverpool City Region", formed: 2014 },
+            { code: "E47000007", name: "West Midlands",         formed: 2016 },
+            { code: "E47000009", name: "West of England",       formed: 2017 },
+            { code: "E47000014", name: "North East",            formed: 2024 },
+            { code: "E47000013", name: "East Midlands",         formed: 2024 }
+        ];
+
+        // 3. A TEMPLATE CHART: the same for every area, except the parts the loop fills in
+        // Every layer uses the SAME scale settings. If one layer has none, Vega-Lite can add 0 to the
+        // year axis (quantitative scales start at zero by default), which squashes the years to the right.
+        const xScale = { "domain": [2004, 2024], "nice": false, "zero": false };
+        const yScale = { "domain": [60, 80], "zero": false };
+
+        // Turn "2011-01-01/P1Y" into 2011, and drop any row without a period
+        const yearFromPeriod = [
+            { "filter": "isValid(datum.period)" },
+            { "calculate": "toNumber(slice(datum.period, 0, 4))", "as": "year" }
+        ];
+
+        const xYears = { "field": "year", "type": "quantitative", "title": null, "scale": xScale,
+                         "axis": { "format": "d", "values": [2005, 2010, 2015, 2020], "grid": false, "labelFontSize": 10 } };
+        const yRate  = { "field": "value", "type": "quantitative", "title": null, "scale": yScale,
+                         "axis": { "values": [60, 65, 70, 75, 80], "labelExpr": "datum.value + '%'",
+                                   "gridColor": "#e6e3d8", "labelFontSize": 10, "domain": false, "ticks": false } };
+
+        const templateSpec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "title": { "text": "", "subtitle": "", "anchor": "start", "fontSize": 14, "subtitleFontSize": 10,
+                       "color": "#1b365d", "subtitleColor": "#6e695c" },
+            "width": 240,
+            "height": 160,
+            "view": { "strokeOpacity": 0 },
+            "layer": [
+                {   // layer 0: the year the combined authority was formed
+                    "data": { "values": [{ "year": 0 }] },
+                    "mark": { "type": "rule", "color": "#c0623b", "strokeDash": [3, 3], "strokeWidth": 1 },
+                    "encoding": { "x": { "field": "year", "type": "quantitative", "scale": xScale },
+                                  "y": { "value": 0 }, "y2": { "value": 160 } }
+                },
+                {   // layer 1: the UK average, the same in every chart
+                    "data": { "url": baseUrl + "employment_K02000001.json" },
+                    "transform": yearFromPeriod,
+                    "mark": { "type": "line", "color": "#a8a395", "strokeDash": [4, 3], "strokeWidth": 1.5 },
+                    "encoding": { "x": xYears, "y": yRate }
+                },
+                {   // layer 2: the 95% confidence interval for the area
+                    "data": { "url": "" },
+                    "transform": yearFromPeriod,
+                    "mark": { "type": "area", "color": "#1b365d", "opacity": 0.15 },
+                    "encoding": { "x": { "field": "year", "type": "quantitative", "scale": xScale },
+                                  "y": { "field": "lci_95", "type": "quantitative", "scale": yScale },
+                                  "y2": { "field": "uci_95" } }
+                },
+                {   // layer 3: the area's employment rate
+                    "data": { "url": "" },
+                    "transform": yearFromPeriod,
+                    "mark": { "type": "line", "color": "#1b365d", "strokeWidth": 2 },
+                    "encoding": {
+                        "x": { "field": "year", "type": "quantitative", "scale": xScale },
+                        "y": { "field": "value", "type": "quantitative", "scale": yScale },
+                        "tooltip": [
+                            { "field": "areanm", "title": "Area" },
+                            { "field": "year", "title": "Year", "format": "d" },
+                            { "field": "value", "title": "Employment rate (%)", "format": ".1f" },
+                            { "field": "lci_95", "title": "Lower 95%", "format": ".1f" },
+                            { "field": "uci_95", "title": "Upper 95%", "format": ".1f" }
+                        ]
+                    }
+                }
+            ]
+        };
+
+        // 4. THE LOOP: one vegaEmbed, run once for each area
+        for (let i = 0; i < areas.length; i++) {
+            const area = areas[i];
+            const spec = structuredClone(templateSpec);   // a fresh copy, so each chart has its own settings
+
+            const fileUrl = `${baseUrl}employment_${area.code}.json`;
+            spec.layer[0].data.values[0].year = area.formed;   // where the dashed line goes
+            spec.layer[2].data.url = fileUrl;                   // the confidence interval
+            spec.layer[3].data.url = fileUrl;                   // the line
+            spec.title.text = area.name;
+            // A conditional: say so when an authority was formed after the data end
+            if (area.formed > lastDataYear) {
+                spec.title.subtitle = `Formed ${area.formed}, after the latest data`;
+            } else {
+                spec.title.subtitle = `Combined authority formed ${area.formed}`;
+            }
+
+            vegaEmbed(`#c${i + 1}`, spec, options);   // figures are c1 to c6, and i starts at 0
+        }
+    </script>
+</body>
+
+</html>

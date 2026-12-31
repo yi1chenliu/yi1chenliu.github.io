@@ -33,6 +33,7 @@
         <li><a href="#cc3">CC3. Policy debate</a></li>
         <li><a href="#cc4">CC4. Replication</a></li>
         <li><a href="#cc5">CC5. Accessing data</a></li>
+        <li><a href="#cc6">CC6. Loops</a></li>
     </ul>
 
 
@@ -207,9 +208,29 @@ residents' well-being, rather than economic output alone?</p>
 
 <!-- ---------- Part 2: Scraper ---------- -->
 <section>
-    <h3>[爬虫部分的标题，之后再填]</h3>
-    <!-- Colab link, chart and 25-word comment go here -->
+    <h3>How fast has devolution spread across England?</h3>
+    <figure id="cc5_chart2"></figure>
+
+    <p>Scraped Wikipedia's strategic authority table with pandas. Its two-row header repeated column names, so I renamed columns, removed footnotes, parsed dates and exported tidy data.</p>
+
+    <p class="meta">
+        Source: Wikipedia, <a href="https://en.wikipedia.org/wiki/Strategic_authority_area">Strategic authority area</a>,
+        scraped with Python (<a href="https://colab.research.google.com/drive/1m3l4U6tatNL74ma28_pSjPL65DjkXHxP">Colab notebook</a>).
+        Chart: my own, written in Vega-Lite.
+        Notes: "Strategic authority" is a legal category created by the 2026 Act and applied retrospectively.
+    Dates show when each underlying institution was established, such as the Greater London Authority in 2000.
+    Colours show each authority's current tier. Most authorities created since 2024 have fewer powers,
+    so wider coverage does not necessarily mean deeper devolution.
+    Totals use each area's 2024 population, not its population at the time.
+    </p>
 </section>
+<!-- ============================ CC6 ============================ -->
+<h2 id="cc6">CC6. Loops</h2>
+<p class="meta">A dashboard of six charts on its own page. Python downloads the data with a loop,
+and JavaScript embeds the charts with a loop.</p>
+<p><a href="DevolutionDashboard.html">Open the devolution dashboard →</a></p>
+
+
     <script>
         // Draw charts on a transparent background so they sit on the paper colour
         const options = { config: { background: "transparent" } };
@@ -227,7 +248,8 @@ residents' well-being, rather than economic output alone?</p>
         vegaEmbed('#cc4_chart1', "cc4/urban_share_replica.json", options);
         vegaEmbed('#cc4_chart2', "cc4/urban_share_improved.json", options);
         // ---- CC5 ----
-        vegaEmbed('#cc5_chart1', "cc5/largest_city_share.json", options);
+       vegaEmbed('#cc5_chart1', "cc5/largest_city_share.json", options);
+       vegaEmbed('#cc5_chart2', "cc5/strategic_authorities.json", options);
     </script>
 </body>
 

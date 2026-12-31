@@ -1,8 +1,8 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Half of England's 20 strategic authorities have been created since 2024",
-    "subtitle": "Cumulative population covered by strategic authorities, millions, by date formed",
+    "text": "England's devolution coverage has expanded rapidly since 2024",
+    "subtitle": "Cumulative population covered by today's strategic authorities, by date formed (millions, 2024 population)",
     "anchor": "start",
     "fontSize": 16,
     "subtitleFontSize": 11,
@@ -104,6 +104,43 @@
   },
   "layer": [
     {
+      "description": "Reference line at the start of 2024, where the title says the expansion begins",
+      "data": {
+        "values": [
+          {
+            "formed": "2024-01-01"
+          }
+        ],
+        "format": {
+          "parse": {
+            "formed": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "rule",
+        "strokeDash": [
+          4,
+          4
+        ],
+        "strokeWidth": 1,
+        "color": "#c0623b",
+        "opacity": 0.8
+      },
+      "encoding": {
+        "x": {
+          "field": "formed",
+          "type": "temporal"
+        },
+        "y": {
+          "value": 0
+        },
+        "y2": {
+          "value": 300
+        }
+      }
+    },
+    {
       "mark": {
         "type": "line",
         "interpolate": "step-after",
@@ -135,7 +172,7 @@
             ]
           },
           "legend": {
-            "title": null,
+            "title": "Current tier",
             "orient": "top-left",
             "direction": "vertical"
           }
@@ -226,6 +263,10 @@
         },
         {
           "filter": "datum.rn === 1"
+        },
+        {
+          "calculate": "format(datum.cumulative_m, '.1f') + 'm'",
+          "as": "total_label"
         }
       ],
       "mark": {
@@ -239,8 +280,81 @@
       },
       "encoding": {
         "text": {
+          "field": "total_label"
+        }
+      }
+    },
+    {
+      "description": "Annotation: 2017–23: no new authorities",
+      "data": {
+        "values": [
+          {
+            "formed": "2019-04-01",
+            "cumulative_m": 25.3,
+            "note": "2017–23: no new authorities"
+          }
+        ],
+        "format": {
+          "parse": {
+            "formed": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "fontSize": 10.5,
+        "fontStyle": "italic",
+        "color": "#6e695c"
+      },
+      "encoding": {
+        "x": {
+          "field": "formed",
+          "type": "temporal"
+        },
+        "y": {
           "field": "cumulative_m",
-          "format": ".1f"
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "note"
+        }
+      }
+    },
+    {
+      "description": "Annotation: 2024–26: ten new authorities",
+      "data": {
+        "values": [
+          {
+            "formed": "2023-09-01",
+            "cumulative_m": 37.5,
+            "note": "2024–26: ten new authorities"
+          }
+        ],
+        "format": {
+          "parse": {
+            "formed": "date"
+          }
+        }
+      },
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "fontSize": 10.5,
+        "fontStyle": "italic",
+        "color": "#6e695c"
+      },
+      "encoding": {
+        "x": {
+          "field": "formed",
+          "type": "temporal"
+        },
+        "y": {
+          "field": "cumulative_m",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "note"
         }
       }
     }
