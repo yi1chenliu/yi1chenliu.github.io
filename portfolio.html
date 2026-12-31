@@ -31,6 +31,8 @@
         <li><a href="#cc1">CC1. Hosting</a></li>
         <li><a href="#cc2">CC2. Building</a></li>
         <li><a href="#cc3">CC3. Policy debate</a></li>
+        <li><a href="#cc4">CC4. Replication</a></li>
+        <li><a href="#cc5">CC5. Accessing data</a></li>
     </ul>
 
 
@@ -98,21 +100,25 @@
 
 <!-- ============================ CC3 ============================ -->
 <h2 id="cc3">CC3. Policy debate</h2>
-<p class="meta">Two charts that test a policy argument, using ONS data for the UK's core cities.</p>
+<p class="meta">Two charts exploring a policy argument, using ONS data for the UK's core cities.</p>
 
-<p><strong>Policy topic:</strong> City deals across the UK have largely focused on boosting growth. Should urban policy also prioritise residents' well-being, not just economic output?</p>
+<p><strong>Policy topic:</strong> UK
+<a href="https://www.gov.uk/government/collections/city-deals">City Deals</a>
+have emphasised local economic growth.
+Should urban policy also measure success through
+residents' well-being, rather than economic output alone?</p>
 
 <section>
-    <h3>Higher output does not mean higher life satisfaction</h3>
+    <h3>Do higher-output cities have more satisfied residents?</h3>
     <figure id="cc3_chart1"></figure>
 </section>
 
 <section>
-    <h3>Low life satisfaction appears at both ends of the output ranking</h3>
+    <h3>Which cities fall clearly below the UK average?</h3>
     <figure id="cc3_chart2"></figure>
 </section>
 
-<p><strong>Finding:</strong> GDP per head is a poor guide to life satisfaction: high-output Manchester and Belfast fall clearly below the UK average. Cities should also track well-being.</p>
+<p><strong>Finding:</strong> Higher GDP per head does not guarantee greater life satisfaction, as Manchester illustrates. This suggests value in monitoring well-being alongside economic output.</p>
 
 <p class="meta">
     Source: ONS,
@@ -125,7 +131,85 @@
     satisfaction is below the UK average of 7.45. Inner London is excluded as an extreme case: GDP per head
     was £120,053, yet life satisfaction (7.36) was below the UK average.
 </p>
+<!-- ============================ CC4 ============================ -->
+<h2 id="cc4">CC4. Replication</h2>
+<p class="meta">An Our World in Data chart, re-created in Vega-Lite and then improved.</p>
 
+<section>
+    <h3>Original</h3>
+    <img src="cc4/cc4:original.png" alt="Our World in Data line chart: share of population living in urban areas, nine countries, 1950 to 2025">
+    <p class="meta">
+        Source: <a href="https://ourworldindata.org/grapher/share-of-population-urban?tab=line&time=earliest..2025&country=CHN~ZAF~USA~OWID_WRL~GBR~IND~JPN~BRA~VCT">Our World in Data</a>,
+        using UN DESA Population Division (2025). Accessed October 2026.
+    </p>
+</section>
+
+<section>
+    <h3>Replication</h3>
+    <figure id="cc4_chart1"></figure>
+</section>
+
+<section>
+    <h3>Improved</h3>
+    <figure id="cc4_chart2"></figure>
+    <p>
+    I highlighted global and UK trends, muted other countries, labelled endpoints and annotated Japan's administrative reclassification to reduce clutter and clarify data interpretation.  </p>
+     <p class="meta">
+        Charts: my own, written in Vega-Lite.
+        Note: Each country defines "urban" differently, so cross-country comparisons should be
+        treated with care. Japan's urban share is based on residents of municipalities classified
+        as cities (<em>shi</em>). On a density-based measure, 67.3% of Japan's population lived in
+        densely inhabited districts in 2010 (OECD, 2016, p. 132).
+    </p>
+    <p class="meta">
+        Reference: OECD (2016), <em>OECD Territorial Reviews: Japan 2016</em>, OECD Publishing, Paris.
+        <a href="https://doi.org/10.1787/9789264250543-en">https://doi.org/10.1787/9789264250543-en</a>
+    </p>
+</section>
+<!-- ============================ CC5 ============================ -->
+<h2 id="cc5">CC5. Accessing data</h2>
+<p class="meta">Part 1 uses a live API. Part 2 uses a web scraper written in Python.</p>
+
+<!-- ---------- Part 1: API ---------- -->
+<section>
+    <h3>How dominant is the largest city?</h3>
+    <figure id="cc5_chart1"></figure>
+    <p class="meta">
+        Source: <a href="https://data.worldbank.org/indicator/EN.URB.LCTY.UR.ZS">World Bank, World Development Indicators</a>,
+        using UN World Urbanization Prospects. Chart: my own, written in Vega-Lite.
+        Note: The chart has no stored data file. It requests the data from the API each time the page loads.
+        Urban population follows each country's national definition, so cross-country comparisons should be
+        treated with care.
+    </p>
+
+    <div class="api-note">
+        <h4>Functional description of the API</h4>
+
+        <p><strong>Base URL:</strong> <code>https://api.worldbank.org/v2/</code>, the World Bank's Indicators API, version 2.</p>
+
+        <p><strong>Elements of a call:</strong> The path sets the countries
+        (<code>country/gbr;fra;jpn;deu</code>) and the indicator
+        (<code>indicator/EN.URB.LCTY.UR.ZS</code>). Options follow the <code>?</code> and are joined by
+        <code>&amp;</code>: JSON format (<code>format=json</code>) and all rows on one page
+        (<code>per_page=1000</code>, since the default is 50). No API key is needed.</p>
+
+        <p><strong>What the API returns:</strong> A JSON list of two parts, <code>[paging information, data]</code>,
+        so the chart reads the second part with <code>"property": "[1]"</code>.
+        The data are in long format (tidy once flattened), with one observation per country and year.
+        Each contains (i) the share in <code>value</code>, or <code>null</code> if missing, (ii) the year as
+        text in <code>date</code>, and (iii) nested country and indicator objects
+        (<code>id</code>: code, <code>value</code>: name).</p>
+
+        <p><strong>Full URL:</strong><br>
+        <code>https://api.worldbank.org/v2/country/gbr;fra;jpn;deu/indicator/EN.URB.LCTY.UR.ZS?format=json&amp;per_page=1000</code></p>
+    </div>
+</section>
+
+<!-- ---------- Part 2: Scraper ---------- -->
+<section>
+    <h3>[爬虫部分的标题，之后再填]</h3>
+    <!-- Colab link, chart and 25-word comment go here -->
+</section>
     <script>
         // Draw charts on a transparent background so they sit on the paper colour
         const options = { config: { background: "transparent" } };
@@ -139,6 +223,11 @@
         // ---- CC3 ----
         vegaEmbed('#cc3_chart1', "cc3/core_cities_gdp_life_satisfaction.json", options);
         vegaEmbed('#cc3_chart2', "cc3/core_cities_gdp_ranking.json", options);
+        // ---- CC4 ----
+        vegaEmbed('#cc4_chart1', "cc4/urban_share_replica.json", options);
+        vegaEmbed('#cc4_chart2', "cc4/urban_share_improved.json", options);
+        // ---- CC5 ----
+        vegaEmbed('#cc5_chart1', "cc5/largest_city_share.json", options);
     </script>
 </body>
 

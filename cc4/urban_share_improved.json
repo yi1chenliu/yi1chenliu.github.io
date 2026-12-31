@@ -1,0 +1,347 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "The world's urban share has doubled since 1950, while the UK's has barely changed",
+    "subtitle": "Share of population living in urban areas, 1950–2025, based on national definitions",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 500,
+  "height": 320,
+  "view": {
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc4/urban_share.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "Year": "number",
+        "Urban": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.Entity !== 'Saint Vincent and the Grenadines'"
+    },
+    {
+      "calculate": "datum.Entity === 'United Kingdom' ? 'UK' : datum.Entity === 'United States' ? 'US' : datum.Entity === 'Japan' ? 'Japan*' : datum.Entity",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.Entity === 'United States' ? 6 : datum.Entity === 'South Africa' ? 6 : datum.Entity === 'China' ? -4 : datum.Entity === 'Japan' ? -2 : 0",
+      "as": "nudge"
+    },
+        {"calculate": "format(datum.Urban, '.0f') + '%'", "as": "pct_label"}
+  ],
+  "layer": [
+    {
+      "description": "Other countries in grey, for context",
+      "transform": [
+        {
+          "filter": "!(datum.Entity === 'United Kingdom' || datum.Entity === 'World')"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1.2,
+        "color": "#d8d4c7"
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              1950,
+              2025
+            ],
+            "nice": false
+          },
+          "axis": {
+            "format": "d",
+            "values": [
+              1950,
+              1970,
+              1990,
+              2010,
+              2025
+            ],
+            "grid": false,
+            "labelFontSize": 11
+          }
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": [
+              0,
+              100
+            ]
+          },
+          "axis": {
+            "values": [
+              0,
+              25,
+              50,
+              75,
+              100
+            ],
+            "labelExpr": "datum.value + '%'",
+            "domain": false,
+            "ticks": false,
+            "gridColor": "#e6e3d8",
+            "labelFontSize": 11
+          }
+        },
+        "detail": {
+          "field": "Entity"
+        },
+        "tooltip": [
+          {
+            "field": "Entity",
+            "title": "Country"
+          },
+          {
+            "field": "Year",
+            "format": "d"
+          },
+          {
+            "field": "Urban",
+            "title": "Urban share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+
+    {
+      "description": "UK and the world, highlighted",
+      "transform": [
+        {
+          "filter": "datum.Entity === 'United Kingdom' || datum.Entity === 'World'"
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 2.6
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative"
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.Entity === 'United Kingdom'",
+              "value": "#1b365d"
+            },
+            {
+              "test": "datum.Entity === 'World'",
+              "value": "#c0623b"
+            }
+          ],
+          "value": "#bdb8aa"
+        },
+        "detail": {
+          "field": "Entity"
+        },
+        "tooltip": [
+          {
+            "field": "Entity",
+            "title": "Country"
+          },
+          {
+            "field": "Year",
+            "format": "d"
+          },
+          {
+            "field": "Urban",
+            "title": "Urban share (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+  "description": "Markers every 10 years on the UK and world lines, with values on hover",
+  "transform": [
+  {"filter": "(datum.Entity === 'United Kingdom' || datum.Entity === 'World') && (datum.Year === 1950 || datum.Year === 2025)"}
+],
+  "mark": {"type": "point", "filled": true, "size": 40, "opacity": 1},
+  "encoding": {
+    "x": {"field": "Year", "type": "quantitative"},
+    "y": {"field": "Urban", "type": "quantitative"},
+    "color": {
+      "condition": [
+        {"test": "datum.Entity === 'United Kingdom'", "value": "#1b365d"},
+        {"test": "datum.Entity === 'World'", "value": "#c0623b"}
+      ],
+      "value": "#bdb8aa"
+    },
+    "tooltip": [
+      {"field": "Entity", "title": "Country"},
+      {"field": "Year", "format": "d"},
+      {"field": "Urban", "title": "Urban share (%)", "format": ".1f"}
+    ]
+  }
+},
+    {
+      "description": "Small grey labels for the context countries (nudged up or down to avoid overlaps)",
+      "transform": [
+        {
+          "filter": "!(datum.Entity === 'United Kingdom' || datum.Entity === 'World') && datum.Year === 2025"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 10,
+        "color": "#8a8577"
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative"
+        },
+        "yOffset": {
+          "field": "nudge",
+          "type": "quantitative",
+          "scale": null
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    },
+    {
+      "description": "Bold labels for the UK and the world",
+      "transform": [
+        {
+          "filter": "(datum.Entity === 'United Kingdom' || datum.Entity === 'World') && datum.Year === 2025"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 6,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.Entity === 'United Kingdom'",
+              "value": "#1b365d"
+            },
+            {
+              "test": "datum.Entity === 'World'",
+              "value": "#c0623b"
+            }
+          ],
+          "value": "#bdb8aa"
+        }
+      }
+    },
+    {
+      "description": "Start and end values for the UK and the world",
+      "transform": [
+        {
+          "filter": "(datum.Entity === 'United Kingdom' || datum.Entity === 'World') && (datum.Year === 1950 || datum.Year === 2025)"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "dy": -9,
+        "fontSize": 10
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative"
+        },
+                "text": {
+          "field": "pct_label"
+        },
+        "color": {
+          "condition": [
+            {
+              "test": "datum.Entity === 'United Kingdom'",
+              "value": "#1b365d"
+            },
+            {
+              "test": "datum.Entity === 'World'",
+              "value": "#c0623b"
+            }
+          ],
+          "value": "#bdb8aa"
+        }
+      }
+    },
+    {
+      "description": "Note on Japan's jump",
+      "data": {
+        "values": [
+          {
+            "Year": 1958,
+            "Urban": 99,
+            "note": "*Japan's sharp rise in the 2000s largely reflects municipal mergers (OECD, 2016, p. 132)"
+          }
+        ]
+      },
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 10,
+        "fontStyle": "italic",
+        "color": "#8a8577"
+      },
+      "encoding": {
+        "x": {
+          "field": "Year",
+          "type": "quantitative"
+        },
+        "y": {
+          "field": "Urban",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "note"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": ["The UK's largest city is less dominant than France's or Japan's,", "but far more than Germany's"],
+  "subtitle": "Population in the largest city, % of urban population",
+  "anchor": "start",
+  "fontSize": 16,
+  "subtitleFontSize": 11,
+  "color": "#1b365d",
+  "subtitleColor": "#6e695c"
+},
+  "width": 500,
+  "height": 300,
+  "view": {"strokeOpacity": 0},
+  "data": {
+    "url": "https://api.worldbank.org/v2/country/gbr;fra;jpn;deu/indicator/EN.URB.LCTY.UR.ZS?format=json&per_page=1000",
+    "format": {"property": "[1]"}
+  },
+    "transform": [
+  {"filter": "datum.value != null"},
+  {"calculate": "datum.country.value", "as": "country_name"},
+  {"calculate": "toNumber(datum.date)", "as": "year"},
+  {
+    "joinaggregate": [{"op": "max", "field": "year", "as": "last_year"}],
+    "groupby": ["country_name"]
+  },
+  {"calculate": "datum.country_name === 'United Kingdom' ? 'UK' : datum.country_name", "as": "label"}
+],
+  "layer": [
+    {
+      "mark": {
+  "type": "line",
+  "strokeWidth": 2
+},
+    "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "axis": {"format": "d", "grid": false}
+        },
+        "y": {
+          "field": "value",
+          "type": "quantitative",
+          "title": null,
+          "scale": {"zero": true},
+          "axis": {"labelExpr": "datum.value + '%'", "gridColor": "#e6e3d8"}
+        },
+        "color": {
+          "field": "country_name",
+          "type": "nominal",
+          "legend": null,
+          "scale": {
+            "domain": ["United Kingdom", "Japan", "France", "Germany"],
+            "range": ["#1b365d", "#c0623b", "#8a8577", "#b9b3a3"]
+          }
+        },
+        "tooltip": [
+          {"field": "country_name", "title": "Country"},
+          {"field": "year", "title": "Year", "format": "d"},
+          {"field": "value", "title": "Share (%)", "format": ".1f"}
+        ]
+      }
+    },
+{
+  "transform": [
+    {"filter": "datum.year % 10 === 0 || datum.year === datum.last_year"}
+  ],
+  "mark": {"type": "point", "filled": true, "size": 40, "opacity": 1},
+  "encoding": {
+    "x": {"field": "year", "type": "quantitative"},
+    "y": {"field": "value", "type": "quantitative"},
+    "color": {
+      "field": "country_name",
+      "type": "nominal",
+      "legend": null,
+      "scale": {
+        "domain": ["United Kingdom", "Japan", "France", "Germany"],
+        "range": ["#1b365d", "#c0623b", "#8a8577", "#b9b3a3"]
+      }
+    },
+    "tooltip": [
+      {"field": "country_name", "title": "Country"},
+      {"field": "year", "title": "Year", "format": "d"},
+      {"field": "value", "title": "Share (%)", "format": ".1f"}
+    ]
+  }
+}
+]
+}

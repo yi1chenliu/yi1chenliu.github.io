@@ -1,7 +1,7 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
-    "text": "Higher output does not mean higher life satisfaction",
+    "text": "Higher output does not gurantee higher life satisfaction",
     "subtitle": "UK core cities: GDP per head (2022) and mean life satisfaction, 0 to 10 (2022-23)",
     "anchor": "start",
     "fontSize": 16,

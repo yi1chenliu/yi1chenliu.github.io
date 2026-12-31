@@ -1,0 +1,248 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Half of England's 20 strategic authorities have been created since 2024",
+    "subtitle": "Cumulative population covered by strategic authorities, millions, by date formed",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 500,
+  "height": 300,
+  "view": {
+    "strokeOpacity": 0
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc5/cc5_strategic_authorities.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "formed": "date",
+        "population": "number",
+        "cumulative_population": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.cumulative_population / 1000000",
+      "as": "cumulative_m"
+    },
+    {
+      "calculate": "datum.population / 1000000",
+      "as": "population_m"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "formed",
+      "type": "temporal",
+      "title": null,
+      "axis": {
+        "format": "%Y",
+        "grid": false,
+        "values": [
+          {
+            "year": 2000
+          },
+          {
+            "year": 2005
+          },
+          {
+            "year": 2010
+          },
+          {
+            "year": 2015
+          },
+          {
+            "year": 2020
+          },
+          {
+            "year": 2025
+          }
+        ]
+      },
+      "scale": {
+        "domain": [
+          {
+            "year": 2000,
+            "month": 1,
+            "date": 1
+          },
+          {
+            "year": 2027,
+            "month": 1,
+            "date": 1
+          }
+        ]
+      }
+    },
+    "y": {
+      "field": "cumulative_m",
+      "type": "quantitative",
+      "title": null,
+      "scale": {
+        "domain": [
+          0,
+          40
+        ]
+      },
+      "axis": {
+        "labelExpr": "datum.value + 'm'",
+        "gridColor": "#e6e3d8",
+        "values": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "line",
+        "interpolate": "step-after",
+        "color": "#8a8577",
+        "strokeWidth": 1.5
+      }
+    },
+    {
+      "mark": {
+        "type": "point",
+        "filled": true,
+        "size": 60,
+        "opacity": 1
+      },
+      "encoding": {
+        "color": {
+          "field": "category",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Established Mayoral",
+              "Mayoral",
+              "Foundation"
+            ],
+            "range": [
+              "#1b365d",
+              "#c0623b",
+              "#a8a395"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top-left",
+            "direction": "vertical"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "area",
+            "title": "Area"
+          },
+          {
+            "field": "category",
+            "title": "Category"
+          },
+          {
+            "field": "formed",
+            "type": "temporal",
+            "title": "Formed",
+            "format": "%d %b %Y"
+          },
+          {
+            "field": "population_m",
+            "title": "Population (m)",
+            "format": ".2f"
+          },
+          {
+            "field": "cumulative_m",
+            "title": "Cumulative (m)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.area === 'Greater London'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 7,
+        "dy": -8,
+        "fontSize": 11,
+        "color": "#35322b"
+      },
+      "encoding": {
+        "text": {
+          "field": "area"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.area === 'Greater Manchester'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -7,
+        "dy": -8,
+        "fontSize": 11,
+        "color": "#35322b"
+      },
+      "encoding": {
+        "text": {
+          "field": "area"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "window": [
+            {
+              "op": "row_number",
+              "as": "rn"
+            }
+          ],
+          "sort": [
+            {
+              "field": "formed",
+              "order": "descending"
+            }
+          ]
+        },
+        {
+          "filter": "datum.rn === 1"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -4,
+        "dy": -12,
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#1b365d"
+      },
+      "encoding": {
+        "text": {
+          "field": "cumulative_m",
+          "format": ".1f"
+        }
+      }
+    }
+  ]
+}
