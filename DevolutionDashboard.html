@@ -15,6 +15,7 @@
     <style>
         /* This page is wider than the others, so three charts fit side by side */
         body.wide { max-width: 1040px; }
+        body.wide h1 { font-size: 34px; }
 
         /* The grid: three columns on a laptop, fewer on smaller screens, one on a phone */
         #charts {
@@ -48,8 +49,8 @@
     </nav>
 
     <p class="meta"><a href="portfolio.html#cc6">← Back to the portfolio</a> · CC6. Loops</p>
-    <h1>Employment in six devolved areas</h1>
-    <p class="lede">Employment rate, ages 16 to 64, in six English combined authorities, 2004 to 2023.</p>
+    <h1>Employment gaps narrowed even before some combined authorities were formed</h1>
+<p class="lede">Employment rate, ages 16 to 64, in six English combined authorities, 2004 to 2023.</p>
 
     <p class="legend">
         <span class="key-area">Combined authority (shaded: 95% confidence interval)</span>
@@ -67,14 +68,18 @@
         <figure id="c6"></figure>
     </div>
 
-    <p>[Comment on what the dashboard shows.]</p>
+    <p>Employment outcomes following devolution vary considerably across areas. While Liverpool and the
+West Midlands narrowed their employment gaps with the UK average, Greater Manchester showed limited
+convergence. Improvements in the North East before its current authority was formed highlight the
+difficulty of isolating the effects of devolution from wider economic trends.</p>
 
     <p class="meta">
-        Source: ONS, <a href="https://www.ons.gov.uk/explore-local-statistics/">Explore Local Statistics</a>,
+        Source: ONS, <a href="https://www.ons.gov.uk/explore-local-statistics/indicators/employment-rate">Explore Local Statistics</a>,
         employment rate (Annual Population Survey), downloaded with a Python loop
-        (<a href="你的Colab链接">Colab notebook</a>). Formation dates: my CC5 scraper.
+        (<a href="https://colab.research.google.com/drive/1gM44VYaMRkZPLQy0s5HK3YsoDc8Ji-NG#scrollTo=tezvznR_h0uC">Colab notebook</a>). Formation dates: my CC5 scraper.
         Charts: my own, written in Vega-Lite and embedded with one JavaScript loop.
-        Notes: The charts show timing, not cause. Employment changes after an authority was formed
+        Notes: The charts show timing, not cause. The North East and East Midlands are comparison areas,
+not formal control groups, so this is descriptive evidence rather than a causal estimate. Employment changes after an authority was formed
         may reflect national trends, which the UK line helps to show. Dates are for each current authority.
         Some areas had earlier arrangements, such as the North of Tyne Combined Authority in 2018.
     </p>

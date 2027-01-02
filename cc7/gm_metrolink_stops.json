@@ -1,0 +1,80 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Greater Manchester's tram network is centred on Manchester and Salford",
+    "subtitle": "Metrolink tram stops, with borough boundaries",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 520,
+  "height": 440,
+  "view": {
+    "stroke": null
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "description": "Base map: the ten boroughs",
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#e9e6dc",
+        "stroke": "#faf9f4",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Borough"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Points: one circle per tram stop, placed by latitude and longitude",
+      "data": {
+        "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc7/metrolink_stops.csv"
+      },
+      "mark": {
+        "type": "circle",
+        "size": 28,
+        "color": "#c0623b",
+        "opacity": 0.9,
+        "stroke": "#faf9f4",
+        "strokeWidth": 0.5
+      },
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "Stop"
+          },
+          {
+            "field": "opened",
+            "title": "Opened"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Sustainable commuting is concentrated in central Manchester and Salford",
+    "subtitle": "Greater Manchester: % of commuters who travel by bus, train, tram, bike or on foot, by small area (MSOA), Census 2021",
+    "anchor": "start",
+    "fontSize": 16,
+    "subtitleFontSize": 11,
+    "color": "#1b365d",
+    "subtitleColor": "#6e695c"
+  },
+  "width": 520,
+  "height": 440,
+  "view": {
+    "stroke": null
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "description": "Small areas, coloured by the share of sustainable commuting",
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/MSOA.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "lookup": "properties.id",
+          "from": {
+            "data": {
+              "url": "https://raw.githubusercontent.com/jhellingsdata/LSE-PP434/main/weeks/week07/data/msa/sustainable_commute_MSOA_ENG.csv"
+            },
+            "key": "geo_id",
+            "fields": [
+              "value"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#faf9f4",
+        "strokeWidth": 0.3,
+        "invalid": "show"
+      },
+      "encoding": {
+        "color": {
+          "condition": {
+            "test": "!isValid(datum.value)",
+            "value": "#e3e3e3"
+          },
+          "field": "value",
+          "type": "quantitative",
+          "title": "% of commuters",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              15,
+              20,
+              30,
+              45
+            ],
+            "range": [
+              "#deebf7",
+              "#9ecae1",
+              "#6baed6",
+              "#3182bd",
+              "#08519c"
+            ]
+          },
+          "legend": {
+            "orient": "bottom",
+            "direction": "horizontal",
+            "titleOrient": "left",
+            "gradientLength": 200
+          }
+        },
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Small area"
+          },
+          {
+            "field": "value",
+            "title": "Sustainable commuting (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "description": "Borough boundaries on top, for orientation",
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": null,
+        "filled": false,
+        "stroke": "#35322b",
+        "strokeWidth": 0.8
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "properties.name",
+            "title": "Borough"
+          }
+        ]
+      }
+    }
+  ]
+}

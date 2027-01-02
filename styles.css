@@ -110,18 +110,17 @@ nav a { border-bottom: none; }
 /* Smooth scrolling when clicking a CC link */
 html { scroll-behavior: smooth; }
 
-/* Horizontal CC bar that stays at the top while the page scrolls */
+/* Contents bar: stays at the top, wraps onto more lines when needed */
 .contents.row {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--paper);
   display: flex;
-  flex-wrap: nowrap;
-  gap: 28px;
-  overflow-x: auto;
-  white-space: nowrap;
-  padding: 12px 0;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  font-size: 15px;
+  padding: 10px 0;
   margin: 24px 0 0;
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
@@ -130,7 +129,6 @@ html { scroll-behavior: smooth; }
 .contents.row li {
   padding: 0;
   border-bottom: none;
-  flex-shrink: 0;
 }
 
 /* When you jump to a CC, leave room for the bar so the heading is not hidden */

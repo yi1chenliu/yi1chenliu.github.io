@@ -34,6 +34,7 @@
         <li><a href="#cc4">CC4. Replication</a></li>
         <li><a href="#cc5">CC5. Accessing data</a></li>
         <li><a href="#cc6">CC6. Loops</a></li>
+        <li><a href="#cc7">CC7. Maps</a></li>
     </ul>
 
 
@@ -230,7 +231,36 @@ residents' well-being, rather than economic output alone?</p>
 and JavaScript embeds the charts with a loop.</p>
 <p><a href="DevolutionDashboard.html">Open the devolution dashboard →</a></p>
 
+<!-- ============================ CC7 ============================ -->
+<h2 id="cc7">CC7. Maps</h2>
+<p class="meta">Two maps of Greater Manchester, a mayoral strategic authority: a coordinate map and a choropleth.</p>
 
+<section>
+    <h3>Where does the tram network reach?</h3>
+    <figure id="cc7_chart1"></figure>
+    <p class="meta">
+        Source: <a href="https://www.data.gov.uk/dataset/gm-metrolink-network">TfGM, GM Metrolink Network</a>
+        (Open Government Licence), June 2026, prepared with Python
+        (<a href="https://colab.research.google.com/drive/1qVX42bucXx1baA-AHMtMwPlNh8J065Lg#scrollTo=Yax5uf61kbBn">Colab notebook</a>). Boundaries:
+        <a href="https://github.com/jhellingsdata/map-data">jhellingsdata/map-data</a> (ONS, OGL v3).
+        Chart: my own, written in Vega-Lite.
+    </p>
+</section>
+
+<section>
+    <h3>Where do people commute without a car?</h3>
+    <figure id="cc7_chart2"></figure>
+    <p class="meta">
+        Source: ONS Census 2021, via the PP434 week 7 strategic authority data. Boundaries:
+        <a href="https://github.com/jhellingsdata/map-data">jhellingsdata/map-data</a> (ONS, OGL v3).
+        Chart: my own, written in Vega-Lite.
+        Notes: The map shows a rate, not a count, so large areas with many people do not dominate.
+        Class breaks are set by hand at 15, 20, 30 and 45%, close to the quartiles of the 353 small areas.
+        People who work from home are left out.
+    </p>
+</section>
+
+<p>[Comment on what the two maps show together.]</p>
     <script>
         // Draw charts on a transparent background so they sit on the paper colour
         const options = { config: { background: "transparent" } };
@@ -250,6 +280,9 @@ and JavaScript embeds the charts with a loop.</p>
         // ---- CC5 ----
        vegaEmbed('#cc5_chart1', "cc5/largest_city_share.json", options);
        vegaEmbed('#cc5_chart2', "cc5/strategic_authorities.json", options);
+       // ---- CC7 ----
+       vegaEmbed('#cc7_chart1', "cc7/gm_metrolink_stops.json", options);
+       vegaEmbed('#cc7_chart2', "cc7/gm_sustainable_commute.json", options);
     </script>
 </body>
 
