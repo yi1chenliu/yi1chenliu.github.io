@@ -2,7 +2,7 @@
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
   "title": {
     "text": "Greater Manchester's tram network is centred on Manchester and Salford",
-    "subtitle": "Metrolink tram stops, with borough boundaries",
+    "subtitle": "Metrolink tram lines and stops, June 2026. Bolton, Stockport and Wigan have no tram stops",
     "anchor": "start",
     "fontSize": 16,
     "subtitleFontSize": 11,
@@ -31,7 +31,7 @@
         "type": "geoshape",
         "fill": "#e9e6dc",
         "stroke": "#faf9f4",
-        "strokeWidth": 1.2
+        "strokeWidth": 1.5
       },
       "encoding": {
         "tooltip": [
@@ -43,17 +43,123 @@
       }
     },
     {
-      "description": "Points: one circle per tram stop, placed by latitude and longitude",
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "geoCentroid(null, datum)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.name"
+        }
+      },
+      "description": "Borough names: a pale outline first, so the names stay readable on any colour",
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "stroke": "#e9e6dc",
+        "strokeWidth": 3,
+        "strokeJoin": "round",
+        "color": "#e9e6dc"
+      }
+    },
+    {
+      "data": {
+        "url": "https://raw.githubusercontent.com/jhellingsdata/map-data/refs/heads/main/gbr/sa/msa001_greater_manchester/LAD.json",
+        "format": {
+          "type": "topojson",
+          "feature": "geog"
+        }
+      },
+      "transform": [
+        {
+          "calculate": "geoCentroid(null, datum)",
+          "as": "centre"
+        },
+        {
+          "calculate": "datum.centre[0]",
+          "as": "lon"
+        },
+        {
+          "calculate": "datum.centre[1]",
+          "as": "lat"
+        }
+      ],
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "properties.name"
+        }
+      },
+      "description": "Borough names: the text itself, on top of the outline",
+      "mark": {
+        "type": "text",
+        "fontSize": 11,
+        "fontWeight": "bold",
+        "color": "#6e695c"
+      }
+    },
+    {
+      "description": "Tram lines, so the stops read as a network",
+      "data": {
+        "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc7/metrolink_lines.json",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "filled": false,
+        "stroke": "#1b365d",
+        "strokeWidth": 1.6,
+        "opacity": 0.55
+      }
+    },
+    {
+      "description": "Tram stops: one circle per stop, placed by latitude and longitude",
       "data": {
         "url": "https://raw.githubusercontent.com/yi1chenliu/yi1chenliu.github.io/refs/heads/main/cc7/metrolink_stops.csv"
       },
       "mark": {
         "type": "circle",
-        "size": 28,
-        "color": "#c0623b",
-        "opacity": 0.9,
-        "stroke": "#faf9f4",
-        "strokeWidth": 0.5
+        "size": 22,
+        "color": "#faf9f4",
+        "stroke": "#1b365d",
+        "strokeWidth": 1.2,
+        "opacity": 1
       },
       "encoding": {
         "longitude": {
